@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Year 4 - Lesson 41 - Bar Charts - Engineer Nadeim</title>
+<style>
+:root{--bg:#f0f4ff;--main:#e84118;--teal:#0097e6;--blue:#273c75;--purple:#8c7ae6;--yellow:#ffd32a;--green:#44bd32;--red:#e84118;--orange:#e67e22;--gold:#ffd32a;--text:#2d3436;--shadow:0 8px 32px rgba(232,65,24,0.13);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito','Segoe UI',Arial,sans-serif;background:var(--bg);min-height:100vh;overflow-x:hidden;}
+.bg-shapes{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden;}
+.shape{position:absolute;opacity:0.07;animation:float 7s ease-in-out infinite;}
+.shape:nth-child(1){width:130px;height:130px;background:var(--main);border-radius:50%;top:4%;left:3%;}
+.shape:nth-child(2){width:90px;height:90px;background:var(--teal);top:12%;right:5%;transform:rotate(45deg);}
+.shape:nth-child(3){width:70px;height:70px;background:var(--blue);border-radius:50%;bottom:20%;left:2%;}
+.shape:nth-child(4){width:100px;height:100px;background:var(--gold);bottom:8%;right:4%;clip-path:polygon(50% 0%,0% 100%,100% 100%);}
+.shape:nth-child(5){width:60px;height:60px;background:var(--orange);top:48%;left:1%;border-radius:30% 70% 70% 30%/30% 30% 70% 70%;}
+.shape:nth-child(6){width:55px;height:55px;background:var(--purple);top:35%;right:1%;transform:rotate(30deg);}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-18px);}}
+.header{background:linear-gradient(135deg,#e84118 0%,#273c75 60%,#8c7ae6 100%);padding:18px 20px 14px;text-align:center;position:relative;z-index:10;box-shadow:0 4px 20px rgba(232,65,24,0.35);}
+.brand{font-family:'Fredoka One',cursive;color:var(--yellow);font-size:1.1rem;letter-spacing:1px;}
+.brand-phone{color:rgba(255,255,255,0.85);font-size:0.78rem;font-weight:700;}
+.header-title{font-family:'Fredoka One',cursive;color:white;font-size:1.28rem;margin-top:4px;text-shadow:2px 2px 0 rgba(0,0,0,0.15);}
+.header-sub{color:rgba(255,255,255,0.9);font-size:0.82rem;font-weight:700;margin-top:2px;}
+.screen{display:none;position:relative;z-index:5;}
+.screen.active{display:block;}
+.intro-screen{min-height:calc(100vh - 110px);display:flex;align-items:center;justify-content:center;padding:30px 20px;}
+.intro-card{background:white;border-radius:28px;padding:36px 28px;box-shadow:var(--shadow);max-width:440px;width:100%;text-align:center;border:3px solid var(--yellow);}
+.intro-title{font-family:'Fredoka One',cursive;color:var(--main);font-size:1.4rem;margin-bottom:10px;}
+.intro-desc{color:var(--text);font-size:0.9rem;line-height:1.7;margin-bottom:16px;}
+.intro-meta{display:flex;justify-content:center;gap:10px;margin-bottom:24px;flex-wrap:wrap;}
+.intro-chip{background:#e8f0ff;color:var(--blue);font-family:'Fredoka One',cursive;font-size:0.8rem;padding:7px 16px;border-radius:50px;}
+.btn-start{background:linear-gradient(135deg,var(--main),var(--orange));color:white;border:none;padding:15px 36px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1.2rem;cursor:pointer;width:100%;box-shadow:0 6px 20px rgba(232,65,24,0.35);transition:transform .15s;}
+.btn-start:hover{transform:translateY(-2px);}
+.btn-print{display:flex;align-items:center;justify-content:center;gap:8px;background:white;color:var(--blue);border:2px solid #dfe6f5;border-radius:50px;padding:12px 20px;font-family:'Fredoka One',cursive;font-size:0.92rem;cursor:pointer;width:100%;margin-top:12px;transition:all .15s;}
+.btn-print:hover{border-color:var(--teal);color:var(--teal);}
+.lesson-screen{padding:14px;max-width:720px;margin:0 auto;}
+.gr-banner{background:linear-gradient(135deg,var(--main),var(--orange));border-radius:18px;padding:16px 18px;margin-bottom:14px;text-align:center;color:white;}
+.gr-banner-title{font-family:'Fredoka One',cursive;font-size:1.3rem;}
+.gr-banner-sub{font-size:0.82rem;font-weight:700;opacity:.9;margin-top:4px;}
+.lesson-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;background:white;border-radius:18px;padding:11px 16px;box-shadow:var(--shadow);}
+.lesson-counter{font-family:'Fredoka One',cursive;color:var(--main);font-size:0.92rem;}
+.progress-label{font-size:0.78rem;font-weight:800;color:var(--teal);background:#e0f4ff;padding:5px 12px;border-radius:50px;}
+.lesson-progress-wrap{width:100%;height:10px;background:#fde8e4;border-radius:10px;margin-bottom:14px;overflow:hidden;}
+.lesson-progress-fill{height:100%;background:linear-gradient(90deg,var(--main),var(--orange));border-radius:10px;transition:width .4s ease;}
+.lesson-card{background:white;border-radius:22px;padding:22px 18px;box-shadow:var(--shadow);margin-bottom:12px;}
+.slide-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+.slide-title{font-family:'Fredoka One',cursive;font-size:1.18rem;color:var(--main);}
+.btn-tts{display:flex;align-items:center;gap:6px;background:#e0f4ff;color:var(--teal);border:2px solid var(--teal);border-radius:50px;padding:7px 14px;font-family:'Fredoka One',cursive;font-size:0.78rem;cursor:pointer;transition:all .15s;white-space:nowrap;}
+.btn-tts:hover{background:var(--teal);color:white;}
+.btn-tts.speaking{background:var(--teal);color:white;animation:pulse 1s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.6;}}
+.slide-body p{font-size:0.92rem;line-height:1.75;color:var(--text);margin-bottom:10px;}
+.slide-body strong{color:var(--main);}
+.info-box{border-radius:16px;padding:14px 16px;margin:12px 0;}
+.info-box.red{background:#fde8e4;border-left:5px solid var(--red);}
+.info-box.blue{background:#e8f0ff;border-left:5px solid var(--blue);}
+.info-box.teal{background:#e0f4ff;border-left:5px solid var(--teal);}
+.info-box.yellow{background:#fffbe6;border:2px solid var(--yellow);}
+.info-box.green{background:#e6f9e4;border-left:5px solid var(--green);}
+.info-box.orange{background:#fff4ee;border-left:5px solid var(--orange);}
+.info-box.purple{background:#f3eeff;border-left:5px solid var(--purple);}
+.ib-title{font-family:'Fredoka One',cursive;font-size:0.98rem;margin-bottom:8px;}
+.info-box.red .ib-title{color:var(--red);}
+.info-box.blue .ib-title{color:var(--blue);}
+.info-box.teal .ib-title{color:var(--teal);}
+.info-box.yellow .ib-title{color:#7d5a00;}
+.info-box.green .ib-title{color:#1e7b17;}
+.info-box.orange .ib-title{color:var(--orange);}
+.info-box.purple .ib-title{color:var(--purple);}
+.info-box p,.info-box li{font-size:0.88rem;line-height:1.7;color:var(--text);}
+.info-box ul,.info-box ol{margin-left:18px;}
+.ex-box{background:#fde8e4;border-left:5px solid var(--main);border-radius:14px;padding:13px 16px;margin:12px 0;}
+.ex-title{font-family:'Fredoka One',cursive;color:var(--main);font-size:0.95rem;margin-bottom:8px;}
+.ex-step{margin-bottom:5px;font-size:0.87rem;color:var(--text);}
+.math-line{font-family:'Courier New',monospace;font-size:0.96rem;font-weight:800;color:var(--blue);background:#e8f0ff;border-radius:8px;padding:7px 12px;margin:5px 0;display:inline-block;}
+
+.tryit-box{background:#f3eeff;border:2px solid var(--purple);border-radius:16px;padding:16px;margin:14px 0;}
+.tryit-title{font-family:'Fredoka One',cursive;color:var(--purple);font-size:0.98rem;margin-bottom:10px;}
+.tryit-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px;}
+.tryit-input{width:70px;padding:8px 8px;border:2px solid #dfe6e9;border-radius:10px;font-family:'Nunito',sans-serif;font-size:0.85rem;font-weight:700;text-align:center;outline:none;}
+.tryit-btn{background:linear-gradient(135deg,var(--purple),#6c5ce7);color:white;border:none;padding:9px 18px;border-radius:12px;font-family:'Fredoka One',cursive;font-size:0.85rem;cursor:pointer;margin-top:8px;}
+.tryit-result{font-size:0.9rem;font-weight:800;padding:10px 12px;border-radius:10px;margin-top:8px;display:none;text-align:center;}
+
+.practice-box{background:#f3eeff;border:2px dashed var(--purple);border-radius:18px;padding:16px;margin-top:16px;}
+.practice-title{font-family:'Fredoka One',cursive;color:var(--purple);font-size:0.98rem;margin-bottom:4px;display:flex;align-items:center;gap:6px;}
+.practice-sub{font-size:0.78rem;color:#7a6ba8;font-weight:700;margin-bottom:12px;}
+.practice-item{background:white;border-radius:14px;padding:12px 14px;margin-bottom:10px;}
+.practice-item:last-child{margin-bottom:0;}
+.practice-q{font-size:0.86rem;font-weight:700;color:var(--text);margin-bottom:8px;}
+.practice-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.practice-input{flex:1;min-width:90px;border:2px solid #e0d4ff;border-radius:10px;padding:8px 10px;font-size:0.9rem;font-family:'Nunito',sans-serif;font-weight:700;color:var(--text);outline:none;transition:border-color .15s;}
+.practice-input:focus{border-color:var(--purple);}
+.practice-input.correct{border-color:var(--green);background:#e6f9e4;}
+.practice-input.wrong{border-color:var(--red);background:#fde8e4;}
+.btn-check{background:var(--purple);color:white;border:none;border-radius:10px;padding:8px 16px;font-family:'Fredoka One',cursive;font-size:0.8rem;cursor:pointer;white-space:nowrap;transition:background .15s;}
+.btn-check:hover{background:#7359c9;}
+.practice-feedback{margin-top:6px;font-size:0.8rem;font-weight:800;display:none;align-items:center;gap:5px;}
+.practice-feedback.show{display:flex;}
+.practice-feedback.ok{color:var(--green);}
+.practice-feedback.no{color:var(--red);}
+
+.lesson-nav{display:flex;gap:10px;margin-top:12px;}
+.btn-lesson{flex:1;border:none;padding:14px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1rem;cursor:pointer;transition:transform .15s;}
+.btn-lesson.back{background:#fde8e4;color:var(--main);}
+.btn-lesson.fwd{background:linear-gradient(135deg,var(--teal),var(--blue));color:white;box-shadow:0 6px 18px rgba(0,151,230,0.3);}
+.btn-lesson:hover{transform:translateY(-2px);}
+.btn-lesson:disabled{opacity:.35;cursor:default;transform:none;}
+.ask-box{background:white;border-radius:20px;padding:16px 18px;box-shadow:var(--shadow);margin-top:14px;text-align:center;}
+.ask-box p{font-size:0.85rem;color:#636e72;font-weight:700;margin-bottom:10px;}
+.ask-box a{display:inline-block;background:linear-gradient(135deg,#25D366,#128C7E);color:white;text-decoration:none;padding:10px 20px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:0.85rem;}
+
+.print-only{display:none;}
+@media print{
+  * { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; color-adjust:exact !important; }
+  body *{visibility:hidden;}
+  .print-only, .print-only *{visibility:visible;}
+  .print-only{display:block;position:absolute;left:0;top:0;width:100%;background:var(--bg);}
+  .print-page{page-break-after:always;padding:22px;background:var(--bg);}
+  .print-page:last-child{page-break-after:auto;}
+  .print-banner{background:linear-gradient(135deg,var(--main),var(--orange));border-radius:18px;padding:14px 18px;margin-bottom:14px;text-align:center;color:white;}
+  .print-banner-title{font-family:'Fredoka One',cursive;font-size:1.15rem;}
+  .print-banner-sub{font-size:0.78rem;font-weight:700;opacity:.9;margin-top:3px;}
+  .print-card{background:white;border-radius:22px;padding:20px 18px;box-shadow:var(--shadow);}
+  .print-slide-title{font-family:'Fredoka One',cursive;font-size:1.1rem;color:var(--main);margin-bottom:12px;}
+  .print-practice-box{background:#f3eeff;border:2px dashed var(--purple);border-radius:18px;padding:14px;margin-top:14px;}
+  .print-practice-title{font-family:'Fredoka One',cursive;color:var(--purple);font-size:0.95rem;margin-bottom:10px;}
+  .print-practice-item{background:white;border-radius:12px;padding:10px 12px;margin-bottom:8px;border:1.5px solid #e0d4ff;}
+  .print-practice-item:last-child{margin-bottom:0;}
+  .print-practice-q{font-size:0.85rem;font-weight:700;color:var(--text);margin-bottom:8px;}
+  .print-answer-line{border-bottom:1.5px dashed #b9a8e0;height:22px;}
+  .tryit-input,.tryit-btn,.tryit-result{display:none !important;}
+  .btn-tts,.btn-check,.practice-input,.practice-row button{display:none !important;}
+  @page { size: A4; margin: 10mm; }
+}
+</style>
+</head>
+<body>
+<div class="bg-shapes"><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="shape"></div></div>
+
+<div class="header">
+  <div class="brand">Engineer Nadeim</div>
+  <div class="brand-phone">01061782782</div>
+  <div class="header-title">Year 4 Maths - Lesson 41</div>
+  <div class="header-sub">Section Six - Statistics</div>
+</div>
+
+<div id="introScreen" class="screen active">
+  <div class="intro-screen">
+    <div class="intro-card">
+      <div class="intro-title">Lesson 41: Bar Charts</div>
+      <div class="intro-desc">Learn how to read, interpret, and create bar charts.</div>
+      <div class="intro-meta">
+        <div class="intro-chip">6 slides</div>
+        <div class="intro-chip">Lesson 41 of 43</div>
+      </div>
+      <button class="btn-start" onclick="_start()">Start</button>
+      <button class="btn-print" onclick="_printLesson()">&#128424;&#65039; Print this lesson (one slide per page)</button>
+    </div>
+  </div>
+</div>
+
+<div id="lessonScreen" class="screen">
+  <div class="lesson-screen">
+    <div class="gr-banner">
+      <div class="gr-banner-title">Lesson 41: Bar Charts</div>
+      <div class="gr-banner-sub">Learn it here, then open the quiz file when you're ready</div>
+    </div>
+    <div class="lesson-top">
+      <div class="lesson-counter">Slide <span id="lessonNum">1</span> of <span id="lessonTotal">1</span></div>
+      <div class="progress-label" id="progressLabel">Completed 0 of 6 topics</div>
+    </div>
+    <div class="lesson-progress-wrap"><div class="lesson-progress-fill" id="lessonProgressFill"></div></div>
+    <div class="lesson-card" id="lessonCardContent"></div>
+    <div class="lesson-nav">
+      <button class="btn-lesson back" id="btnLessonBack" onclick="_lb()">Back</button>
+      <button class="btn-lesson fwd" id="btnLessonFwd" onclick="_lf()">Next</button>
+    </div>
+    <div class="ask-box">
+      <p>Stuck on something in this lesson? Send a message and describe what's confusing you.</p>
+      <a href="https://wa.me/201061782782?text=Hi%2C%20I%20need%20help%20understanding%20part%20of%20Lesson%2041%3A%20Bar%20Charts" target="_blank">Ask for help</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const _LS=[
+{t:"What is a bar chart?",
+ speak:"What is a bar chart? A bar chart uses bars of different heights to show and compare amounts. Taller bars mean bigger amounts. A number scale up the side helps you read the exact value of each bar.",
+ h:`
+<div class="slide-body">
+<div class="info-box red"><div class="ib-title">Bars show amounts</div>
+<p>A bar chart uses bars of different heights to show and compare amounts. Taller bars mean bigger amounts.</p></div>
+<svg viewBox="0 0 200 100" style="width:100%;max-width:200px;display:block;margin:8px auto;">
+<line x1="20" y1="90" x2="180" y2="90" stroke="#2d3436" stroke-width="2"/>
+<line x1="20" y1="90" x2="20" y2="10" stroke="#2d3436" stroke-width="2"/>
+<rect x="35" y="60" width="25" height="30" fill="#e84118"/>
+<rect x="75" y="30" width="25" height="60" fill="#0097e6"/>
+<rect x="115" y="50" width="25" height="40" fill="#8c7ae6"/>
+<rect x="155" y="20" width="0" height="0" fill="none"/>
+</svg>
+<div class="ex-box"><div class="ex-title">Key idea</div>
+<div class="ex-step">A taller bar means a <span class="math-line">bigger amount</span></div>
+<div class="ex-step">A number scale up the side helps you read exact values.</div></div>
+</div>`,
+ q:[
+   {text:"In a bar chart, does a taller bar mean more or less?", a:"more"},
+   {text:"Do bar charts use bars of different heights to compare amounts? (yes/no)", a:"yes"},
+   {text:"Does a bar chart need a number scale to read exact values? (yes/no)", a:"yes"}
+ ]},
+
+{t:"Reading values from a bar chart",
+ speak:"Reading values from a bar chart. A class was asked their favourite car colour. Blue got 7 votes, and green got 3 votes. Blue is 4 more than green, because 7 minus 3 equals 4.",
+ h:`
+<div class="slide-body">
+<div class="info-box teal"><div class="ib-title">Comparing two bars</div>
+<p>Read the height of each bar against the scale to find its value, then compare.</p></div>
+<svg viewBox="0 0 260 110" style="width:100%;max-width:260px;display:block;margin:8px auto;">
+<line x1="30" y1="95" x2="240" y2="95" stroke="#2d3436" stroke-width="2"/>
+<line x1="30" y1="95" x2="30" y2="10" stroke="#2d3436" stroke-width="2"/>
+<rect x="45" y="55" width="28" height="40" fill="#2d3436"/><text x="59" y="107" text-anchor="middle" font-family="Nunito" font-size="8">black</text>
+<rect x="85" y="25" width="28" height="70" fill="#0097e6"/><text x="99" y="107" text-anchor="middle" font-family="Nunito" font-size="8">blue</text>
+<rect x="125" y="65" width="28" height="30" fill="#44bd32"/><text x="139" y="107" text-anchor="middle" font-family="Nunito" font-size="8">green</text>
+<rect x="165" y="35" width="28" height="60" fill="#e84118"/><text x="179" y="107" text-anchor="middle" font-family="Nunito" font-size="8">red</text>
+<rect x="205" y="75" width="28" height="20" fill="#dfe6e9" stroke="#636e72"/><text x="219" y="107" text-anchor="middle" font-family="Nunito" font-size="8">white</text>
+</svg>
+<div class="ex-box"><div class="ex-title">Worked example</div>
+<div class="ex-step">Blue: 7 votes. Green: 3 votes.</div>
+<div class="ex-step">7 - 3 = <span class="math-line">4 more votes for blue</span></div></div>
+</div>`,
+ q:[
+   {text:"Blue has 7 cars and green has 3. How many more cars are blue than green?", a:"4"},
+   {text:"What is the total of black (4) and red (6) cars?", a:"10"},
+   {text:"Which colour has the most cars: black(4), blue(7), green(3), red(6), or white(2)?", a:"blue"}
+ ]},
+
+{t:"Choosing a scale",
+ speak:"Choosing a scale. For bigger numbers, count the scale up in tens instead of ones, to fit more on the chart. If bars go up to 90, counting in tens is much quicker to read than counting in ones.",
+ h:`
+<div class="slide-body">
+<div class="info-box purple"><div class="ib-title">Bigger numbers need bigger steps</div>
+<p>For bigger numbers, count the scale up in tens instead of ones, to fit more on the chart.</p></div>
+<div class="ex-box"><div class="ex-title">Worked example</div>
+<div class="ex-step">If bars go up to 90, counting in <span class="math-line">tens</span> is much quicker to read than ones.</div>
+<div class="ex-step">8 steps of ten = <span class="math-line">80</span></div></div>
+</div>`,
+ q:[
+   {text:"If a chart's bars go up to 90, would counting in 1s or in 10s be quicker to read?", a:"10s"},
+   {text:"What is 8 groups counted in 10s?", a:"80"},
+   {text:"If the scale counts in 10s and a bar reaches the 3rd gridline, what value does it show?", a:"30"}
+ ]},
+
+{t:"Comparing bars",
+ speak:"Comparing bars. A chart shows pupils' test marks in groups. The group 21 to 30 has 8 pupils, the most of any group. The group 41 to 50 has 3 pupils, the fewest. 8 minus 3 equals 5 more pupils in the 21 to 30 group.",
+ h:`
+<div class="slide-body">
+<div class="info-box orange"><div class="ib-title">Finding the most and least</div>
+<p>Compare bar heights to find which category has the most or fewest.</p></div>
+<div class="ex-box"><div class="ex-title">Worked example: test marks</div>
+<div class="ex-step">21-30: 8 pupils (most). 41-50: 3 pupils (fewest).</div>
+<div class="ex-step">8 - 3 = <span class="math-line">5 more pupils</span> in the 21-30 group</div></div>
+</div>`,
+ q:[
+   {text:"21-30 has 8 pupils, 41-50 has 3. How many more pupils scored 21-30?", a:"5"},
+   {text:"What is the total number of pupils (2+5+8+6+3)?", a:"24"},
+   {text:"Which range has the most pupils: 1-10(2), 11-20(5), 21-30(8), 31-40(6), or 41-50(3)?", a:"21-30"}
+ ]},
+
+{t:"Try it yourself: bar chart builder",
+ speak:"Try it yourself. Type up to 5 numbers, and this tool will build a bar chart for you to see.",
+ h:`
+<div class="slide-body">
+<div class="info-box blue"><div class="ib-title">Practice tool</div>
+<p>Type up to 5 numbers, and this tool will build a bar chart for you to see.</p></div>
+<div class="tryit-box">
+  <div class="tryit-title">Bar chart builder</div>
+  <div class="tryit-row">
+    <input type="number" class="tryit-input" id="tryB1" placeholder="6">
+    <input type="number" class="tryit-input" id="tryB2" placeholder="3">
+    <input type="number" class="tryit-input" id="tryB3" placeholder="9">
+    <input type="number" class="tryit-input" id="tryB4" placeholder="4">
+    <input type="number" class="tryit-input" id="tryB5" placeholder="7">
+  </div>
+  <button class="tryit-btn" onclick="_buildBarChart()">Build chart</button>
+  <svg viewBox="0 0 220 110" style="width:100%;max-width:220px;display:block;margin:10px auto;">
+    <line x1="15" y1="95" x2="210" y2="95" stroke="#2d3436" stroke-width="2"/>
+    <line x1="15" y1="95" x2="15" y2="10" stroke="#2d3436" stroke-width="2"/>
+    <g id="barChartBars"></g>
+  </svg>
+  <div class="tryit-result" id="tryResult"></div>
+</div>`,
+ q:[
+   {text:"If bar A=6 and bar B=3, how many times taller is bar A?", a:"2"},
+   {text:"What is 6+3?", a:"9"},
+   {text:"Does a taller bar always mean a bigger value? (yes/no)", a:"yes"}
+ ]},
+
+{t:"Summary: Bar Charts",
+ speak:"Summary. Bar charts use bar height to show and compare amounts, with a scale to read exact values. For bigger numbers, use a bigger scale step, like tens. Comparing bars helps find the most and fewest amounts in a data set.",
+ h:`
+<div class="slide-body">
+<div class="info-box green"><div class="ib-title">What you've learned</div>
+<ul>
+<li>Bar charts use bar height to show and compare amounts.</li>
+<li>A scale helps you read exact values from each bar.</li>
+<li>For bigger numbers, use a bigger scale step, like tens.</li>
+<li>Comparing bars finds the most and fewest amounts.</li>
+</ul></div>
+<div class="ex-box"><div class="ex-title">Quick recap</div>
+<div class="ex-step">Blue cars: 7 (most). 21-30 marks: 8 pupils (most).</div></div>
+<div class="info-box yellow"><div class="ib-title">Well done!</div>
+<p>You've finished Lesson 41. When you're ready, open the quiz file for this lesson to test yourself.</p></div>
+</div>`,
+ q:[
+   {text:"Which colour has the most cars: black(4), blue(7), green(3), red(6), white(2)?", a:"blue"},
+   {text:"What is the total number of pupils in the marks chart?", a:"24"},
+   {text:"Does a taller bar in a bar chart mean more or less?", a:"more"}
+ ]}
+];
+
+let _li=0;
+let _visited=new Set();
+
+function _start(){document.getElementById('introScreen').classList.remove('active');document.getElementById('lessonScreen').classList.add('active');window.scrollTo(0,0);_rl();}
+
+function _buildBarChart(){
+  const vals=[
+    parseFloat(document.getElementById('tryB1').value),
+    parseFloat(document.getElementById('tryB2').value),
+    parseFloat(document.getElementById('tryB3').value),
+    parseFloat(document.getElementById('tryB4').value),
+    parseFloat(document.getElementById('tryB5').value)
+  ].filter(v=>!isNaN(v));
+  const r=document.getElementById('tryResult');
+  if(vals.length===0){r.style.display='block';r.style.background='#fde8e4';r.style.color='#e84118';r.textContent='Please enter at least one number.';return;}
+  const maxVal=Math.max(...vals);
+  const colors=['#e84118','#0097e6','#8c7ae6','#44bd32','#e67e22'];
+  let html='';
+  vals.forEach((v,i)=>{
+    const barHeight = (v/maxVal)*80;
+    const x = 20 + i*38;
+    const y = 95 - barHeight;
+    html += `<rect x="${x}" y="${y}" width="28" height="${barHeight}" fill="${colors[i]}"/><text x="${x+14}" y="93" text-anchor="middle" font-family="Nunito" font-size="9" fill="white" font-weight="700">${v}</text>`;
+  });
+  document.getElementById('barChartBars').innerHTML = html;
+  r.style.display='block';
+  r.style.background='#e6f9e4';
+  r.style.color='#1e7b17';
+  r.textContent=`Chart built! Total = ${vals.reduce((a,b)=>a+b,0)}. Highest = ${maxVal}.`;
+}
+
+function _renderPractice(qs, slideIdx){
+  let html = `<div class="practice-box">
+    <div class="practice-title">&#9997;&#65039; Try it yourself</div>
+    <div class="practice-sub">Answer these 3 quick questions to check your understanding</div>`;
+  qs.forEach((item, i) => {
+    const id = `s${slideIdx}q${i}`;
+    html += `<div class="practice-item">
+      <div class="practice-q">${i+1}. ${item.text}</div>
+      <div class="practice-row">
+        <input type="text" class="practice-input" id="in_${id}" placeholder="Your answer">
+        <button class="btn-check" onclick="_checkPractice('${id}','${item.a}')">Check</button>
+      </div>
+      <div class="practice-feedback" id="fb_${id}"></div>
+    </div>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+function _checkPractice(id, correctAnswer){
+  const input = document.getElementById('in_'+id);
+  const fb = document.getElementById('fb_'+id);
+  const val = input.value.trim().toLowerCase();
+  if(val === ''){
+    fb.className = 'practice-feedback show no';
+    fb.innerHTML = '&#9888;&#65039; Type an answer first!';
+    return;
+  }
+  if(val === correctAnswer.toLowerCase()){
+    input.className = 'practice-input correct';
+    fb.className = 'practice-feedback show ok';
+    fb.innerHTML = '&#9989; Correct! Well done.';
+  } else {
+    input.className = 'practice-input wrong';
+    fb.className = 'practice-feedback show no';
+    fb.innerHTML = `&#10060; Not quite - the answer is <strong>${correctAnswer}</strong>.`;
+  }
+}
+
+function _stripTags(html){
+  const tmp = document.createElement('div');
+  tmp.innerHTML = html;
+  return tmp.textContent || tmp.innerText || '';
+}
+
+let _currentUtterance = null;
+function _toggleTTS(text, btnId){
+  const btn = document.getElementById(btnId);
+  if(!('speechSynthesis' in window)){
+    alert('Sorry, your browser does not support text-to-speech.');
+    return;
+  }
+  if(window.speechSynthesis.speaking){
+    window.speechSynthesis.cancel();
+    btn.classList.remove('speaking');
+    btn.innerHTML = '&#128266; Listen to explanation';
+    return;
+  }
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-GB';
+  utter.rate = 0.95;
+  utter.pitch = 1;
+  utter.onend = () => { btn.classList.remove('speaking'); btn.innerHTML = '&#128266; Listen to explanation'; };
+  utter.onerror = () => { btn.classList.remove('speaking'); btn.innerHTML = '&#128266; Listen to explanation'; };
+  _currentUtterance = utter;
+  btn.classList.add('speaking');
+  btn.innerHTML = '&#9209;&#65039; Stop';
+  window.speechSynthesis.speak(utter);
+}
+
+function _rl(){
+  if(window.speechSynthesis) window.speechSynthesis.cancel();
+  const s=_LS[_li];
+  _visited.add(_li);
+  document.getElementById('lessonNum').textContent=_li+1;
+  document.getElementById('lessonTotal').textContent=_LS.length;
+  document.getElementById('lessonProgressFill').style.width=((_li+1)/_LS.length*100)+'%';
+  document.getElementById('progressLabel').textContent = `Completed ${_visited.size} of ${_LS.length} topics`;
+  const speakText = s.speak || _stripTags(s.h);
+  const btnId = 'ttsBtn';
+  document.getElementById('lessonCardContent').innerHTML=
+    `<div class="slide-title-row">
+       <div class="slide-title">${s.t}</div>
+       <button class="btn-tts" id="${btnId}" onclick='_toggleTTS(${JSON.stringify(speakText)}, "${btnId}")'>&#128266; Listen to explanation</button>
+     </div>
+     ${s.h}
+     ${_renderPractice(s.q, _li)}`;
+  document.getElementById('btnLessonBack').disabled=_li===0;
+  const f=document.getElementById('btnLessonFwd');
+  if(_li===_LS.length-1){f.textContent='Finish';f.disabled=true;}else{f.textContent='Next';f.disabled=false;}
+  window.scrollTo(0,0);
+}
+function _lb(){if(_li>0){_li--;_rl();}}
+function _lf(){if(_li<_LS.length-1){_li++;_rl();}}
+
+function _printLesson(){
+  let html='';
+  _LS.forEach((s,i)=>{
+    let practiceHtml = `<div class="print-practice-box">
+      <div class="print-practice-title">&#9997;&#65039; Try it yourself</div>`;
+    s.q.forEach((item,qi)=>{
+      practiceHtml += `<div class="print-practice-item">
+        <div class="print-practice-q">${qi+1}. ${item.text}</div>
+        <div class="print-answer-line"></div>
+      </div>`;
+    });
+    practiceHtml += `</div>`;
+    html+=`<div class="print-page">
+      <div class="print-banner">
+        <div class="print-banner-title">Lesson 41: Bar Charts</div>
+        <div class="print-banner-sub">Slide ${i+1} of ${_LS.length}</div>
+      </div>
+      <div class="print-card">
+        <div class="print-slide-title">${s.t}</div>
+        ${s.h}
+        ${practiceHtml}
+      </div>
+    </div>`;
+  });
+  let container=document.getElementById('printOnlyContainer');
+  if(!container){
+    container=document.createElement('div');
+    container.id='printOnlyContainer';
+    container.className='print-only';
+    document.body.appendChild(container);
+  }
+  container.innerHTML=html;
+  window.print();
+}
+</script>
+</body>
+</html>
